@@ -33,7 +33,7 @@
         "step": {
             "init": {
                 "data": {
-                "delay": "Send delay time in ms",
+                "delay": "Send delay time in s",
                 "reconnect": "Reconnect automatically on startup failure",
                 "reconnect_delay": "Reconnect delay time in s"
                 }

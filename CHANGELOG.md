@@ -19,6 +19,8 @@ Version 1.0.2 of the integration was not released.
 
 ### Fixed
 
+- The options screen labelled the send delay in milliseconds; the value is in seconds.
+
 Through pyscenario 1.0.3:
 
 - An error while processing a response no longer stops the processing of later responses.
