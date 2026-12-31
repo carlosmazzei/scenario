@@ -35,7 +35,7 @@ This file has three sections:
 | `lights` | Light devices                                              |
 | `shades` | Covers (curtains, blinds)                                  |
 
-The `lights` and `shades` keys must both be present; use an empty list (for example `shades: []`) if you have no devices of that type. Every `zone` referenced by a light or shade must be defined in `zones`.
+All three sections are optional, but every `zone` referenced by a light or shade must be defined in `zones`.
 
 **Each section has its own requirements. Please refer to [pyscenario](https://github.com/carlosmazzei/pyscenario) for more information about each.**
 
@@ -93,9 +93,9 @@ The setup form asks for:
 | -------- | ------------------------------------------ |
 | Host     | IPv4 address of the IFSEI (hostnames are not accepted) |
 | Port     | Command port of the IFSEI                  |
-| Protocol | Select `TCP`                               |
+| Protocol | `TCP` (the only supported protocol)        |
 
-**Important**: This integration uses [pyscenario](https://github.com/carlosmazzei/pyscenario) to connect to the IFSEI device, and currently only the TCP protocol is implemented. The form also lists UDP, but selecting it does not work.
+**Important**: This integration uses [pyscenario](https://github.com/carlosmazzei/pyscenario) to connect to the IFSEI device, and currently only the TCP protocol is implemented.
 
 ### Options Flow
 

@@ -5,7 +5,7 @@ import pytest
 from homeassistant import config_entries
 from homeassistant.const import CONF_DELAY, CONF_HOST, CONF_PORT, CONF_PROTOCOL
 from homeassistant.core import HomeAssistant
-from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.data_entry_flow import FlowResultType, InvalidData
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.scenario.const import (
@@ -164,15 +164,33 @@ async def test_form_stores_correct_data(hass: HomeAssistant) -> None:
         {
             CONF_HOST: "192.168.1.100",
             CONF_PORT: "12345",
-            CONF_PROTOCOL: "UDP",
+            CONF_PROTOCOL: "TCP",
         },
     )
 
     assert result["type"] == FlowResultType.CREATE_ENTRY
     assert result["data"][CONF_HOST] == "192.168.1.100"
     assert result["data"][CONF_PORT] == "12345"
-    assert result["data"][CONF_PROTOCOL] == "UDP"
+    assert result["data"][CONF_PROTOCOL] == "TCP"
     assert CONF_CONTROLLER_UNIQUE_ID in result["data"]
+
+
+@pytest.mark.asyncio
+async def test_form_rejects_udp(hass: HomeAssistant) -> None:
+    """Test that UDP, which pyscenario does not implement, cannot be selected."""
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_USER}
+    )
+
+    with pytest.raises(InvalidData):
+        await hass.config_entries.flow.async_configure(
+            result["flow_id"],
+            {
+                CONF_HOST: "192.168.1.100",
+                CONF_PORT: "12345",
+                CONF_PROTOCOL: "UDP",
+            },
+        )
 
 
 @pytest.mark.asyncio

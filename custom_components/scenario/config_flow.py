@@ -34,7 +34,6 @@ _LOGGER = logging.getLogger(__name__)
 
 PROTOCOLS = [
     selector.SelectOptionDict(value="TCP", label="TCP"),
-    selector.SelectOptionDict(value="UDP", label="UDP"),
 ]
 
 DATA_SCHEMA = vol.Schema(

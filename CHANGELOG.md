@@ -4,12 +4,26 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.2] - 2026-12-31
+## [1.0.3] - 2026-12-31
+
+Version 1.0.2 of the integration was not released.
 
 ### Changed
 
-- Require [pyscenario 1.0.2](https://pypi.org/project/pyscenario/1.0.2/), which accepts `telnetlib3` 5.x and declares Python 3.15 support. The library code is the same as in 1.0.1.
+- Require [pyscenario 1.0.3](https://pypi.org/project/pyscenario/1.0.3/).
 - Updated the documentation: cover position tracking, setup and option fields, configuration file requirements, debug logging and release process.
+
+### Removed
+
+- The UDP option in the setup form, which never worked. If you configured the integration with UDP, remove it and add it again with TCP.
+
+### Fixed
+
+Through pyscenario 1.0.3:
+
+- An error while processing a response no longer stops the processing of later responses.
+- An error in one device update no longer prevents other devices from being updated or the connection from being re-established.
+- The device configuration file no longer fails to load when the `lights` or `shades` section is missing.
 
 ### Security
 
@@ -44,7 +58,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 Earlier versions are described in the [GitHub releases](https://github.com/carlosmazzei/scenario/releases).
 
-[1.0.2]: https://github.com/carlosmazzei/scenario/compare/v1.0.1...v1.0.2
+[1.0.3]: https://github.com/carlosmazzei/scenario/compare/v1.0.1...v1.0.3
 [1.0.1]: https://github.com/carlosmazzei/scenario/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/carlosmazzei/scenario/compare/v0.2.0...v1.0.0
 [0.2.0]: https://github.com/carlosmazzei/scenario/compare/v0.1.9...v0.2.0

@@ -13,7 +13,7 @@
                 "data_description": {
                     "host": "The hostname or IP address of your IFSEI device.",
                     "port": "The port to connect to the device",
-                    "protocol": "The protocol can be either TCP or UDP"
+                    "protocol": "Only TCP is supported"
                 },
                 "description": "Enter the network configuration of the device.",
                 "title": "Automatically connect to Scenario IFSEI"
