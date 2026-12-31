@@ -107,7 +107,7 @@ This component implements an options flow with three parameters that can be conf
 | Reconnect       | Boolean to set if reconnection will start after a failed first connect. | True          |
 | Reconnect Delay | Delay between retries, in seconds (5 to 60)                             | 30 s          |
 
-**Important**: if reconnect is set to True it will only try to reconnect at the first failed connection, since the reconnection task will start if it connects succesfully and fails after.
+**Important**: the Reconnect option only affects the first connection. If it fails and Reconnect is True, the integration loads with its devices unavailable and keeps retrying; if Reconnect is False, Home Assistant retries the whole setup later. A connection that drops after being established is always retried.
 
 ## Usage
 

@@ -90,14 +90,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         _LOGGER.exception("Configuration error in %s", YAML_DEVICES)
         return False
 
-    try:
-        _LOGGER.debug("Trying to connect to ifsei")
-        await ifsei.async_connect()
-    except (ConnectionRefusedError, TimeoutError) as e:
-        msg = "Timed out while trying to connect to %s, error %s"
-        raise ConfigEntryNotReady(msg, host, e) from e
-
-    _LOGGER.debug("Connected to host: %s:%s, protocol: %s", host, port, protocol)
+    await _async_connect(ifsei, host, port, reconnect=entry_data[IFSEI_CONF_RECONNECT])
     ifsei.set_send_delay(entry_data[CONF_DELAY])
 
     if not entry.unique_id:
@@ -139,6 +132,27 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     _LOGGER.info("Setup complete for entry %s (%s:%s)", entry_id, host, port)
     return True
+
+
+async def _async_connect(
+    ifsei: IFSEI, host: str, port: str, *, reconnect: bool
+) -> None:
+    """Connect to the IFSEI, raising ConfigEntryNotReady if nothing will retry."""
+    try:
+        _LOGGER.debug("Trying to connect to ifsei")
+        connected = await ifsei.async_connect()
+    except OSError as e:
+        await ifsei.async_close()
+        msg = f"Error while trying to connect to {host}: {e}"
+        raise ConfigEntryNotReady(msg) from e
+
+    if connected:
+        _LOGGER.debug("Connected to host: %s:%s", host, port)
+    elif not reconnect:
+        # pyscenario will not retry, so let Home Assistant retry the setup
+        await ifsei.async_close()
+        msg = f"Could not connect to {host}:{port}"
+        raise ConfigEntryNotReady(msg)
 
 
 @callback

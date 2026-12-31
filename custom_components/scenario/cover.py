@@ -3,7 +3,7 @@
 
 import logging
 import time
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.components.cover import (
     ATTR_POSITION,
@@ -29,6 +29,9 @@ from pyscenario.manager import Cover
 
 from . import ScenarioUpdatableEntity
 from .const import CONTROLLER_ENTRY, COVERS_ENTRY, DOMAIN
+
+if TYPE_CHECKING:
+    import asyncio
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -74,6 +77,7 @@ class ScenarioCover(ScenarioUpdatableEntity, CoverEntity):
         self._is_opening: bool = False
         self._is_closing: bool = False
         self._last_relay_on_time: float | None = None
+        self._stop_timer: asyncio.TimerHandle | None = None
 
         if not self._has_relay_feedback:
             self.assumed_state = True
@@ -122,11 +126,19 @@ class ScenarioCover(ScenarioUpdatableEntity, CoverEntity):
 
     async def _send_cover_command(self, address: str, action: str) -> None:
         """Send a cover command to the IFSEI controller."""
+        # A new command replaces any stop scheduled by a position request
+        self._cancel_scheduled_stop()
         if self.unique_id is not None:
             _LOGGER.debug("%s cover %s", action, self.name)
             await self._ifsei.async_update_cover_state(self.unique_id, int(address))
         else:
             _LOGGER.warning("Missing device unique id")
+
+    def _cancel_scheduled_stop(self) -> None:
+        """Cancel the pending stop of a position request."""
+        if self._stop_timer is not None:
+            self._stop_timer.cancel()
+            self._stop_timer = None
 
     async def async_open_cover(self) -> None:
         """Open the cover."""
@@ -155,10 +167,11 @@ class ScenarioCover(ScenarioUpdatableEntity, CoverEntity):
         def _schedule_stop() -> None:
             self.hass.async_create_task(self.async_stop_cover())
 
-        self.hass.loop.call_later(travel_duration, _schedule_stop)
+        self._stop_timer = self.hass.loop.call_later(travel_duration, _schedule_stop)
 
     async def async_will_remove_from_hass(self) -> None:
         """Remove callbacks."""
+        self._cancel_scheduled_stop()
         self._device.remove_subscriber()
 
     def _handle_relay(self, value: int, now: float, *, opening: bool) -> None:

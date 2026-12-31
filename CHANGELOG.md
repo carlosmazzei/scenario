@@ -19,6 +19,8 @@ Versions 1.0.2 and 1.0.3 of the integration were not released.
 
 ### Fixed
 
+- The setup no longer reports success when the connection fails and Reconnect is disabled; Home Assistant retries it instead. Network errors such as an unreachable host are retried too.
+- A stop scheduled by a cover position request no longer interrupts a later command.
 - The options screen labelled the send delay in milliseconds; the value is in seconds.
 
 Through pyscenario 1.0.4:
