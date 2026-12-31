@@ -498,3 +498,47 @@ async def test_pyscenario_logger_level_is_set(
     pyscenario_logger = logging.getLogger("pyscenario")
     integration_logger = logging.getLogger("custom_components.scenario")
     assert pyscenario_logger.level == integration_logger.getEffectiveLevel()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("reconnect", "outcome", "expected_state"),
+    [
+        (True, False, ConfigEntryState.LOADED),
+        (False, False, ConfigEntryState.SETUP_RETRY),
+        (True, OSError("unreachable"), ConfigEntryState.SETUP_RETRY),
+    ],
+)
+async def test_async_setup_entry_connection_failure(
+    hass: HomeAssistant,
+    mock_ifsei: MagicMock,
+    reconnect: bool,  # noqa: FBT001
+    outcome: bool | OSError,  # noqa: FBT001
+    expected_state: ConfigEntryState,
+) -> None:
+    """Test the setup when the first connection does not succeed."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        data={"host": "127.0.0.1", "port": 1234, "protocol": "TCP"},
+        options={IFSEI_CONF_RECONNECT: reconnect},
+        unique_id="already_has_id",
+    )
+    entry.add_to_hass(hass)
+    mock_ifsei.async_connect.side_effect = [outcome]
+
+    with (
+        patch("custom_components.scenario.IFSEI", return_value=mock_ifsei),
+        patch(
+            "homeassistant.config_entries.ConfigEntries.async_forward_entry_setups",
+            return_value=None,
+        ),
+    ):
+        await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+
+    assert entry.state == expected_state
+    # A failed setup must not leave the library reconnecting in the background
+    assert mock_ifsei.async_close.called == (
+        expected_state == ConfigEntryState.SETUP_RETRY
+    )
+    await hass.config_entries.async_remove(entry.entry_id)

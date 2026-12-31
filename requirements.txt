@@ -2378,9 +2378,9 @@ pyrfc3339==2.1.2 \
 pyric==0.1.6.3 \
     --hash=sha256:b539b01cafebd2406c00097f94525ea0f8ecd1dd92f7731f43eac0ef16c2ccc9
     # via bluetooth-auto-recovery
-pyscenario==1.0.1 \
-    --hash=sha256:484c2c94eebaa593cad3ac3d4de8e26511af15455f1e2f0e32041c236dcc56fa \
-    --hash=sha256:688e075c20dc5572c6fabc5b184aa8db46709ba40abb770698ff014cfab4f7d7
+pyscenario==1.0.5 \
+    --hash=sha256:896bd2b3a4470c65c9f96a09c9ae3f5aa2cc59d16f2d1a17b2b1502aef60037c \
+    --hash=sha256:c0092fab879d01f5d13193c28fe8a95dcf3dd92c936a7ae74a9993817ff6fadd
     # via -r requirements.in
 pyserial==3.5 \
     --hash=sha256:3c77e014170dfffbd816e6ffc205e9842efb10be9f58ec16d3e8675b4925cddb \

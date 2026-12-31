@@ -15,7 +15,7 @@
           "data_description": {
             "host": "The hostname or IP address of your IFSEI device.",
             "port": "The port to connect to the device",
-            "protocol": "The protocol can be either TCP or UDP"
+            "protocol": "Only TCP is supported"
           }
         }
       },
@@ -34,8 +34,8 @@
       "step": {
         "init": {
           "data": {
-            "delay": "Send delay time in ms",
-            "reconnect": "Reconnect automatically on startup failure",
+            "delay": "Send delay time in s",
+            "reconnect": "Reconnect automatically",
             "reconnect_delay": "Reconnect delay time in s"
           }
         }

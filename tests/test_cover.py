@@ -403,3 +403,62 @@ async def test_async_setup_entry(hass: HomeAssistant, mock_ifsei: MagicMock) -> 
         assert cover_entity.ifsei == mock_ifsei
         # Each cover entity's _device should be in the covers list
         assert cover_entity._device in covers
+
+
+@pytest.mark.parametrize(
+    ("target", "address_attr", "delay"),
+    [(80, "up", 9.0), (20, "down", 9.0), (100, "up", 15.0)],
+)
+async def test_set_position_moves_then_stops(
+    scenario_cover_relay: ScenarioCover, target: int, address_attr: str, delay: float
+) -> None:
+    """Test that a position request moves the cover and schedules a stop."""
+    cover = scenario_cover_relay
+    cover.hass = MagicMock()
+    cover._ifsei.async_update_cover_state = AsyncMock()
+
+    await cover.async_set_cover_position(position=target)
+
+    cover._ifsei.async_update_cover_state.assert_awaited_once_with(
+        cover.unique_id, int(getattr(cover, address_attr))
+    )
+    assert cover.hass.loop.call_later.call_args.args[0] == pytest.approx(delay)
+
+
+async def test_set_position_to_current_position_does_nothing(
+    scenario_cover_relay: ScenarioCover,
+) -> None:
+    """Test that asking for the current position sends no command."""
+    cover = scenario_cover_relay
+    cover.hass = MagicMock()
+    cover._ifsei.async_update_cover_state = AsyncMock()
+
+    await cover.async_set_cover_position(position=50)
+
+    cover._ifsei.async_update_cover_state.assert_not_awaited()
+    cover.hass.loop.call_later.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "method",
+    [
+        "async_open_cover",
+        "async_close_cover",
+        "async_stop_cover",
+        "async_will_remove_from_hass",
+    ],
+)
+async def test_scheduled_stop_is_cancelled(
+    scenario_cover_relay: ScenarioCover, method: str
+) -> None:
+    """Test that a later command or removal cancels the scheduled stop."""
+    cover = scenario_cover_relay
+    cover.hass = MagicMock()
+    cover._ifsei.async_update_cover_state = AsyncMock()
+    await cover.async_set_cover_position(position=80)
+    timer = cover.hass.loop.call_later.return_value
+    timer.cancel.assert_not_called()
+
+    await getattr(cover, method)()
+
+    timer.cancel.assert_called_once()
