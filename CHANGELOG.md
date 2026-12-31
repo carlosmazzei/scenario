@@ -4,13 +4,13 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.3] - 2026-12-31
+## [1.0.4] - 2026-12-31
 
-Version 1.0.2 of the integration was not released.
+Versions 1.0.2 and 1.0.3 of the integration were not released.
 
 ### Changed
 
-- Require [pyscenario 1.0.3](https://pypi.org/project/pyscenario/1.0.3/).
+- Require [pyscenario 1.0.4](https://pypi.org/project/pyscenario/1.0.4/).
 - Updated the documentation: cover position tracking, setup and option fields, configuration file requirements, debug logging and release process.
 
 ### Removed
@@ -21,8 +21,9 @@ Version 1.0.2 of the integration was not released.
 
 - The options screen labelled the send delay in milliseconds; the value is in seconds.
 
-Through pyscenario 1.0.3:
+Through pyscenario 1.0.4:
 
+- The connection no longer relies on deprecated `telnetlib3` calls.
 - An error while processing a response no longer stops the processing of later responses.
 - An error in one device update no longer prevents other devices from being updated or the connection from being re-established.
 - The device configuration file no longer fails to load when the `lights` or `shades` section is missing.
@@ -60,7 +61,7 @@ Through pyscenario 1.0.3:
 
 Earlier versions are described in the [GitHub releases](https://github.com/carlosmazzei/scenario/releases).
 
-[1.0.3]: https://github.com/carlosmazzei/scenario/compare/v1.0.1...v1.0.3
+[1.0.4]: https://github.com/carlosmazzei/scenario/compare/v1.0.1...v1.0.4
 [1.0.1]: https://github.com/carlosmazzei/scenario/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/carlosmazzei/scenario/compare/v0.2.0...v1.0.0
 [0.2.0]: https://github.com/carlosmazzei/scenario/compare/v0.1.9...v0.2.0
