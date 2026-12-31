@@ -34,7 +34,7 @@
             "init": {
                 "data": {
                 "delay": "Send delay time in s",
-                "reconnect": "Reconnect automatically on startup failure",
+                "reconnect": "Reconnect automatically",
                 "reconnect_delay": "Reconnect delay time in s"
                 }
             }

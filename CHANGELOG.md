@@ -4,13 +4,15 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.4] - 2026-12-31
+## [1.0.5] - 2026-12-31
 
-Versions 1.0.2 and 1.0.3 of the integration were not released.
+Versions 1.0.2 to 1.0.4 of the integration were not released.
 
 ### Changed
 
-- Require [pyscenario 1.0.4](https://pypi.org/project/pyscenario/1.0.4/).
+- Require [pyscenario 1.0.5](https://pypi.org/project/pyscenario/1.0.5/).
+- The Reconnect option now also applies when an established connection drops. If you turned it off, the integration no longer reconnects by itself; reload it or turn the option on.
+- Commands sent while the connection is down are discarded instead of being sent after reconnecting.
 - Updated the documentation: cover position tracking, setup and option fields, configuration file requirements, debug logging and release process.
 
 ### Removed
@@ -23,8 +25,10 @@ Versions 1.0.2 and 1.0.3 of the integration were not released.
 - A stop scheduled by a cover position request no longer interrupts a later command.
 - The options screen labelled the send delay in milliseconds; the value is in seconds.
 
-Through pyscenario 1.0.4:
+Through pyscenario 1.0.5:
 
+- Reconnecting no longer creates an extra response processing task each time.
+- A light or shade referring to an undeclared zone is reported as a configuration error.
 - The connection no longer relies on deprecated `telnetlib3` calls.
 - An error while processing a response no longer stops the processing of later responses.
 - An error in one device update no longer prevents other devices from being updated or the connection from being re-established.
@@ -63,7 +67,7 @@ Through pyscenario 1.0.4:
 
 Earlier versions are described in the [GitHub releases](https://github.com/carlosmazzei/scenario/releases).
 
-[1.0.4]: https://github.com/carlosmazzei/scenario/compare/v1.0.1...v1.0.4
+[1.0.5]: https://github.com/carlosmazzei/scenario/compare/v1.0.1...v1.0.5
 [1.0.1]: https://github.com/carlosmazzei/scenario/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/carlosmazzei/scenario/compare/v0.2.0...v1.0.0
 [0.2.0]: https://github.com/carlosmazzei/scenario/compare/v0.1.9...v0.2.0

@@ -104,10 +104,14 @@ This component implements an options flow with three parameters that can be conf
 | Parameter       | Description                                                             | Default Value |
 | --------------- | ----------------------------------------------------------------------- | ------------- |
 | Send delay      | Delay between messages, in seconds (0.1 to 0.5). IFSEI usually needs at least 0.2 | 0.2 s |
-| Reconnect       | Boolean to set if reconnection will start after a failed first connect. | True          |
+| Reconnect       | Reconnect after a failed first connection or a lost connection          | True          |
 | Reconnect Delay | Delay between retries, in seconds (5 to 60)                             | 30 s          |
 
-**Important**: the Reconnect option only affects the first connection. If it fails and Reconnect is True, the integration loads with its devices unavailable and keeps retrying; if Reconnect is False, Home Assistant retries the whole setup later. A connection that drops after being established is always retried.
+**Important**:
+
+- If the first connection fails and Reconnect is True, the integration loads with its devices unavailable and keeps retrying. If Reconnect is False, Home Assistant retries the whole setup later.
+- If an established connection drops and Reconnect is False, the devices stay unavailable until you reload the integration or restart Home Assistant.
+- Commands sent while the connection is down are discarded, so nothing changes unexpectedly after reconnecting.
 
 ## Usage
 
