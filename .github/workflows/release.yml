@@ -15,15 +15,17 @@ jobs:
       contents: write
     steps:
       - name: "Checkout the repository"
-        uses: "actions/checkout@v7.0.1"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: "ZIP the integration directory"
         shell: "bash"
         run: |
-          cd "${{ github.workspace }}/custom_components/scenario"
+          cd "$GITHUB_WORKSPACE/custom_components/scenario"
           zip scenario.zip -r ./
 
       - name: "Upload the ZIP file to the release"
-        uses: "softprops/action-gh-release@v3.0.5"
+        uses: "softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60" # v3.0.5
         with:
           files: ${{ github.workspace }}/custom_components/scenario/scenario.zip
